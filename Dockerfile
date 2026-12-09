@@ -25,4 +25,4 @@ USER node
 
 EXPOSE 3080
 
-ENTRYPOINT ["/usr/local/bin/start.sh"]
+ENTRYPOINT ["/bin/bash", "/usr/local/bin/start.sh"]
