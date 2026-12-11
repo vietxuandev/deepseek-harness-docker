@@ -1,4 +1,3 @@
-
 FROM node:24-bookworm-slim
 
 ENV DSH_HOME=/home/node/.dsh
@@ -24,7 +23,7 @@ RUN mkdir -p \
     /home/node/Documents \
     /workspace \
     && printf 'XDG_DOCUMENTS_DIR="$HOME/Documents"\n' \
-       > /home/node/.config/user-dirs.dirs \
+    > /home/node/.config/user-dirs.dirs \
     && chown -R node:node /home/node /workspace
 
 WORKDIR /workspace
@@ -34,5 +33,8 @@ COPY --chmod=755 start.sh /usr/local/bin/start.sh
 USER node
 
 EXPOSE 3080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+  CMD curl -s -o /dev/null --max-time 5 http://127.0.0.1:3080/ || exit 1
 
 ENTRYPOINT ["/bin/bash", "/usr/local/bin/start.sh"]
