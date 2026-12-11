@@ -35,6 +35,7 @@ USER node
 EXPOSE 3080
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD curl -s -o /dev/null --max-time 5 http://127.0.0.1:3080/ || exit 1
+  CMD curl -s -o /dev/null --max-time 5 \
+  "http://$(hostname -i | tr ' ' '\n' | grep -m1 -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$'):3080/" || exit 1
 
 ENTRYPOINT ["/bin/bash", "/usr/local/bin/start.sh"]
